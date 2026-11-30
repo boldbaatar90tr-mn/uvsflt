@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="mn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLT Hub Uvs province | Гадаад хэлний багш нарын хаалттай портал</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-sans transition-colors duration-200 antialiased selection:bg-brand-500 selection:text-white">
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- БҮРЭН ХААЛТТАЙ СИСТЕМИЙН НЭВТРЭХ ДЭЛГЭЦ -->
+  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-100 via-emerald-50/70 to-indigo-100 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <button id="gate-theme-btn" class="fixed top-5 right-5 z-20 p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-lg hover:scale-105 transition-all" title="Өнгө солих">
+      <i id="gate-theme-icon" class="fa-solid fa-moon"></i>
+    </button>
+
+    <div class="relative z-10 w-full max-w-5xl bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Зүүн тал: Сайтын зорилго ба Анхааруулга -->
+      <div class="lg:col-span-7 bg-gradient-to-br from-slate-900 via-emerald-950 to-indigo-950 text-white p-7 sm:p-10 flex flex-col justify-between gap-6 relative overflow-hidden">
+        <div class="absolute -right-16 -bottom-16 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="space-y-6 relative z-10">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
+              <i class="fa-solid fa-graduation-cap text-2xl"></i>
+            </div>
+            <div>
+              <span class="text-2xl font-extrabold tracking-tight block">FLT Hub</span>
+              <span class="text-xs font-semibold tracking-widest text-emerald-300 uppercase">Uvs province</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-brand-500/20 border border-brand-400/30 text-brand-300 px-3 py-1 rounded-full mb-3">
+              <i class="fa-solid fa-bullseye"></i> Сайтын зорилго
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold leading-snug text-white mb-3">
+              Увс аймгийн Гадаад хэлний багш нарын нэгдсэн цахим сан
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Ерөнхий боловсролын сургуулиудын гадаад хэлний багш нарт зориулан заах арга зүй, Пийрсон болон үндэсний хөтөлбөрийн хэрэгжилт, олимпиад ба шалгалт үнэлгээний сан, сургалтын видео, зургийн сан болон багш нарын хамтын ажиллагааг нэг дор төвлөрүүлж, мэргэжлийн хөгжлийг дэмжих зорилготой.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
+            <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+              <i class="fa-solid fa-book-open-reader text-brand-400"></i>
+              <span>Аргазүй, Пийрсон &amp; Шалгалтын сан</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+              <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>
+              <span>Ухаалаг төлөвлөгөө &amp; ЭЕШ симулятор</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+              <i class="fa-solid fa-circle-play text-emerald-400"></i>
+              <span>Сургалтын Видео &amp; Зургийн сан</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+              <i class="fa-solid fa-comments text-amber-400"></i>
+              <span>Багш нарын хэлэлцүүлэг форум</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 bg-amber-400/10 border border-amber-400/40 rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center gap-2 text-amber-300 font-bold text-xs uppercase tracking-wider">
+            <i class="fa-solid fa-triangle-exclamation"></i> Хандалтын анхааруулга
+          </div>
+          <p class="text-xs text-amber-100/90 leading-relaxed">
+            Энэхүү цахим портал нь <strong>бүрэн хаалттай</strong> систем бөгөөд зөвхөн <strong>Увс аймгийн ЕБС-ийн сургуулийн гадаад хэлний багш нар болон бусад нэвтрэх эрх бүхий хүмүүс</strong> нэвтэрч ашиглана. Зөвшөөрөлгүй нэвтрэхийг хориглоно.
+          </p>
+        </div>
+      </div>
+
+      <!-- Баруун тал: Нэвтрэх маягт -->
+      <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-center bg-white dark:bg-slate-900">
+        <div class="mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-brand-600 dark:text-brand-400 mb-4">
+            <i class="fa-solid fa-shield-halved text-xl"></i>
+          </div>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Системд нэвтрэх</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Админаас олгосон нэвтрэх нэр, нууц үгээ оруулж орно уу.
+          </p>
+        </div>
+
+        <div id="gate-login-error"></div>
+
+        <form id="gate-login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Нэвтрэх нэр</label>
+            <div class="relative">
+              <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+              <input id="gate-username" type="text" required autocomplete="username" placeholder="Нэвтрэх нэрээ бичнэ үү" class="w-full pl-10 pr-4 py-3 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none dark:text-white transition-all" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Нууц үг</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+              <input id="gate-password" type="password" required autocomplete="current-password" placeholder="Нууц үгээ оруулна уу" class="w-full pl-10 pr-11 py-3 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none dark:text-white transition-all" />
+              <button type="button" id="gate-toggle-pw" class="absolute right-3 top-2.5 p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Нууц үг харах">
+                <i class="fa-regular fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="gate-submit-btn" class="w-full bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-sm py-3.5 rounded-xl shadow-lg shadow-brand-500/25 transition-all flex items-center justify-center gap-2 mt-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Нэвтрэх
+          </button>
+        </form>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-800 text-center space-y-1">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">
+            Нэвтрэх эрхгүй эсвэл нууц үгээ мартсан бол Увс аймгийн гадаад хэлний аргазүйч / админд хандана уу.
+          </p>
+          <p class="text-[11px] text-slate-400">© 2026 FLT Hub Uvs province</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ДОТООД ПОРТАЛ (ЗӨВХӨН НЭВТЭРСЭН ҮЕД ХАРАГДАНА) -->
+  <div id="portal-shell" class="hidden">
+    <div class="bg-gradient-to-r from-brand-700 via-indigo-700 to-brand-800 text-white text-xs sm:text-sm py-2 px-4 shadow-sm">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
+          <span class="bg-amber-400 text-slate-900 font-bold px-2 py-0.5 rounded text-xs uppercase tracking-wide flex-shrink-0">Шинэ сонин</span>
+          <div class="flex items-center gap-2 text-slate-100 font-medium overflow-hidden text-ellipsis">
+            <i class="fa-solid fa-bullhorn text-amber-300"></i>
+            <span id="ticker-text">Гадаад хэлний багш нарын нэгдсэн мэдээлэл, шалгалт, аргазүйн сан шинэчлэгдлээ.</span>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center gap-4 text-xs text-emerald-100 flex-shrink-0">
+          <span><i class="fa-solid fa-calendar-days mr-1"></i> <span id="today-date"></span></span>
+          <span><i class="fa-solid fa-users mr-1"></i> Бүртгэлтэй багш: <strong id="top-teacher-count">0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 gap-3">
+          <div id="logo-home-btn" class="flex items-center gap-3 cursor-pointer flex-shrink-0">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/20 transform hover:rotate-3 transition-transform">
+              <i class="fa-solid fa-graduation-cap text-2xl"></i>
+            </div>
+            <div>
+              <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-brand-600 via-emerald-600 to-indigo-600 bg-clip-text text-transparent dark:from-brand-400 dark:to-indigo-400">
+                FLT Hub
+              </span>
+              <span class="text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400 block -mt-1">
+                Uvs province
+              </span>
+            </div>
+          </div>
+
+          <nav class="hidden xl:flex items-center gap-1 text-sm font-medium">
+            <button data-nav-slug="home" class="top-quick-nav px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">Эхлэл</button>
+            <button data-nav-slug="argazui" class="top-quick-nav px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">Аргазүй</button>
+            <button data-nav-slug="pearson" class="top-quick-nav px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">Пийрсон</button>
+            <button id="scroll-tools-btn" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block"></span>
+              Интерактив багаж
+            </button>
+            <button id="scroll-forum-btn" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">Форум</button>
+            <button data-nav-slug="bagsh-nar" class="top-quick-nav px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">Багш нар</button>
+          </nav>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="relative hidden sm:block">
+              <input id="global-search-input" type="text" placeholder="Мэдээ, материал хайх..." class="w-40 lg:w-56 pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-brand-500 focus:outline-none transition-all dark:text-white" />
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+              <div id="search-dropdown" class="hidden absolute top-full mt-2 left-0 right-0 bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 p-2 z-50 max-h-80 overflow-y-auto text-xs"></div>
+            </div>
+
+            <button id="open-bookmarks-btn" class="relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" title="Хадгалсан материалууд">
+              <i class="fa-regular fa-bookmark"></i>
+              <span id="bookmark-badge" class="absolute -top-1 -right-1 bg-brand-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+            </button>
+
+            <button id="theme-toggle-btn" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" title="Өнгө солих">
+              <i id="theme-toggle-icon" class="fa-solid fa-moon"></i>
+            </button>
+
+            <div id="auth-actions" class="flex items-center gap-2"></div>
+
+            <button id="mobile-menu-btn" class="xl:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">
+              <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden xl:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-3">
+        <div class="relative">
+          <input id="mobile-search-input" type="text" placeholder="Хайх сэдвээ бичнэ үү..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 focus:outline-none dark:text-white" />
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+        </div>
+        <div id="mobile-category-list" class="flex flex-col gap-1.5 max-h-80 overflow-y-auto"></div>
+        <button id="mobile-forum-btn" class="w-full text-left text-xs font-bold px-3 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-brand-700 dark:text-brand-300">
+          <i class="fa-solid fa-comments mr-1.5"></i> Багш Нарын Хэлэлцүүлэг Форум
+        </button>
+      </div>
+    </header>
+
+    <section class="bg-white/70 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div id="all-categories-bar" class="flex flex-wrap items-center gap-1.5 relative z-30"></div>
+      </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+      <section id="hero-section" class="relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div id="hero-spotlight-card" class="lg:col-span-8 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-2xl flex flex-col justify-between border border-slate-700/50"></div>
+
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700/60 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line text-brand-500"></i> Өнөөдрийн тойм
+              </h3>
+              <div class="grid grid-cols-2 gap-3" id="hero-stats-grid"></div>
+            </div>
+
+            <div class="bg-gradient-to-br from-indigo-600 to-brand-700 p-5 rounded-3xl text-white shadow-lg flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-md inline-block mb-2">
+                  Шуурхай хандалт
+                </span>
+                <h3 class="text-lg font-bold mb-3">
+                  Шалгалт ба Хөтөлбөрийн үндсэн булангууд
+                </h3>
+                <ul class="space-y-2 text-xs text-indigo-100">
+                  <li class="flex items-center gap-2 hover:text-white cursor-pointer quick-link-item" data-slug="elselt">
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i> Элсэлтийн шалгалтын сан
+                  </li>
+                  <li class="flex items-center gap-2 hover:text-white cursor-pointer quick-link-item" data-slug="pearson">
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i> Пийрсон хөтөлбөрийн хэрэгжилт
+                  </li>
+                  <li class="flex items-center gap-2 hover:text-white cursor-pointer quick-link-item" data-slug="hutulbur-heregjilt">
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i> Сургалтын хөтөлбөрийн хэрэгжилт
+                  </li>
+                  <li class="flex items-center gap-2 hover:text-white cursor-pointer quick-link-item" data-slug="guitsetgel">
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i> Гүйцэтгэлийн болон Хөндлөнгийн үнэлгээ
+                  </li>
+                </ul>
+              </div>
+              <button id="hero-tools-cta" class="mt-4 w-full py-2.5 bg-white text-slate-900 rounded-xl font-semibold text-xs hover:bg-slate-100 transition-colors shadow">
+                <i class="fa-solid fa-wand-magic-sparkles text-brand-600 mr-1"></i> Төлөвлөгөө үүсгэгч ашиглах
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="content-section" class="space-y-6">
+        <div id="section-header" class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4"></div>
+        <div id="section-body"></div>
+      </section>
+
+      <section id="video-section" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+              <i class="fa-solid fa-circle-play text-brand-500"></i> Видео сан
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Хичээлийн видео, аргазүйн сургалт болон YouTube хичээлүүд
+            </p>
+          </div>
+          <div id="video-admin-action" class="flex items-center gap-2"></div>
+        </div>
+        <div id="video-library-container"></div>
+      </section>
+
+      <section id="tools-section" class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl relative overflow-hidden">
+        <div class="max-w-3xl mb-8">
+          <span class="bg-brand-500/20 text-brand-300 border border-brand-500/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+            Интерактив Сүйт
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight">
+            Багшийн Ухаалаг Туслах Багаж 🛠️
+          </h2>
+          <p class="text-slate-400 text-xs sm:text-sm mt-1">
+            Хичээлийн төлөвлөгөөг автоматаар боловсруулж хэвлэх, ЭЕШ &amp; IELTS сорилоор мэдлэгээ шалгах боломжтой.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 border-b border-slate-800 pb-4 mb-6">
+          <button id="tab-btn-generator" class="text-sm font-bold px-4 py-2 rounded-xl bg-brand-600 text-white shadow transition-all flex items-center gap-2">
+            <i class="fa-solid fa-list-check"></i> Хичээлийн төлөвлөгөө үүсгэгч
+          </button>
+          <button id="tab-btn-quiz" class="text-sm font-bold px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all flex items-center gap-2">
+            <i class="fa-solid fa-vial"></i> ЭЕШ / IELTS Тест Симулятор
+          </button>
+        </div>
+
+        <div id="tool-generator" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Анги (Grade)</label>
+              <select id="plan-grade" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option value="1-3 анги (Primary)">1-3-р анги (Primary)</option>
+                <option value="4-5 анги (Primary Upper)">4-5-р анги (Primary Upper)</option>
+                <option value="6-8 анги (Middle School)">6-8-р анги (Middle School)</option>
+                <option value="9-10 анги (High School)" selected>9-10-р анги (High School)</option>
+                <option value="11-12 анги (Senior High)">11-12-р анги (Senior High)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">CEFR Түвшин</label>
+              <select id="plan-level" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option value="A1 (Beginner)">A1 (Beginner)</option>
+                <option value="A2 (Elementary)">A2 (Elementary)</option>
+                <option value="B1 (Intermediate)" selected>B1 (Intermediate)</option>
+                <option value="B2 (Upper-Intermediate)">B2 (Upper-Intermediate)</option>
+                <option value="C1 (Advanced)">C1 (Advanced)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Үндсэн чадвар</label>
+              <select id="plan-skill" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option value="Speaking & Pronunciation">Speaking &amp; Pronunciation</option>
+                <option value="Listening Comprehension">Listening Comprehension</option>
+                <option value="Reading & Vocabulary">Reading &amp; Vocabulary</option>
+                <option value="Writing & Grammar" selected>Writing &amp; Grammar</option>
+                <option value="Integrated Skill (CLIL)">Integrated Skill (CLIL)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Хугацаа</label>
+              <select id="plan-duration" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option value="40 минут (1 цаг)">40 минут (1 цаг)</option>
+                <option value="80 минут (Давхар цаг)">80 минут (Давхар цаг)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Хичээлийн сэдэв</label>
+            <input id="plan-topic" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:ring-2 focus:ring-brand-500 focus:outline-none" value="Environmental Problems & Modal Verbs of Advice (Should/Must)" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-400">
+              <i class="fa-solid fa-circle-info text-brand-400 mr-1"></i> PPP (Presentation, Practice, Production) заах аргазүйд суурилсан.
+            </span>
+            <button id="generate-plan-btn" class="bg-gradient-to-r from-brand-500 to-indigo-600 hover:from-brand-600 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-lg transition-all flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Төлөвлөгөө боловсруулах
+            </button>
+          </div>
+
+          <div id="plan-output" class="hidden bg-slate-800/80 border border-slate-700 rounded-2xl p-6 text-slate-200 space-y-4"></div>
+        </div>
+
+        <div id="tool-quiz" class="hidden space-y-6">
+          <div class="flex items-center justify-between bg-slate-800 p-4 rounded-2xl border border-slate-700">
+            <div>
+              <h3 class="text-sm font-bold text-white">Гадаад хэлний ЭЕШ &amp; IELTS сорил</h3>
+              <p class="text-xs text-slate-400">Асуултад хариулж, дүрмийн тайлбар болон оноогоо шууд хараарай.</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400 block">Оноо</span>
+              <span id="quiz-score-display" class="text-lg font-black text-brand-400">0 / 5</span>
+            </div>
+          </div>
+          <div id="quiz-questions-container" class="space-y-4"></div>
+          <div class="flex items-center justify-between pt-2">
+            <button id="reset-quiz-btn" class="text-xs font-medium text-slate-400 hover:text-white transition-colors">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Дахин эхлэх
+            </button>
+            <button id="submit-quiz-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow transition-all">
+              Шалгах &amp; Тайлбар харах
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery-section" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+              <i class="fa-regular fa-images text-brand-500"></i> Зургийн сан
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Сургалт, арга хэмжээ, багш нарын хамтын ажиллагааны фото мөчүүд
+            </p>
+          </div>
+          <div id="gallery-admin-action" class="flex items-center gap-2"></div>
+        </div>
+        <div id="gallery-strip-container"></div>
+      </section>
+
+      <section id="forum-section" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+              <i class="fa-solid fa-comments text-brand-500"></i> Багш Нарын Хэлэлцүүлэг Форум
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Асуулт асуух, санал бодол туршлагаа хуваалцах, хамтран ажиллах орон зай
+            </p>
+          </div>
+
+          <button id="open-create-forum-btn" class="bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow transition-all flex items-center gap-2 self-start sm:self-auto">
+            <i class="fa-solid fa-plus"></i> Шинэ хэлэлцүүлэг эхлүүлэх
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-8 space-y-4" id="forum-posts-list"></div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700/60 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-brand-500"></i> Форумын дүрэм
+              </h3>
+              <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-brand-500 mt-0.5"></i> Багшийн мэргэжлийн ёс зүйг баримтлах
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-brand-500 mt-0.5"></i> Хичээлийн практик туршлага, асуултыг тодорхой бичих
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-brand-500 mt-0.5"></i> Зохиогчийн эрх бүхий сурах бичгийн файлыг хууль бусаар тараахгүй байх
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700/60 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-award text-amber-500"></i> Идэвхитэй хэлэлцүүлэгчид
+              </h3>
+              <div class="space-y-3" id="forum-top-contributors"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white">
+                <i class="fa-solid fa-graduation-cap text-lg"></i>
+              </div>
+              <span class="text-lg font-bold text-white">FLT Hub Uvs province</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Увс аймгийн Гадаад хэлний багш нарын арга зүй, шалгалтын сан, Пийрсон хөтөлбөр болон мэргэжлийн хөгжлийг дэмжих хаалттай нэгдсэн систем.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold uppercase text-white tracking-wider mb-3">Үндсэн булангууд</h4>
+            <ul class="grid grid-cols-2 gap-2 text-xs">
+              <li><button data-nav-slug="argazui" class="footer-nav hover:text-white">Аргазүй</button></li>
+              <li><button data-nav-slug="olimpiad" class="footer-nav hover:text-white">Олимпиад уралдаан</button></li>
+              <li><button data-nav-slug="elselt" class="footer-nav hover:text-white">Элсэлтийн шалгалт</button></li>
+              <li><button data-nav-slug="pearson" class="footer-nav hover:text-white">Пийрсон хөтөлбөр</button></li>
+              <li><button id="footer-forum-btn" class="hover:text-white">Багш нарын форум</button></li>
+              <li><button data-nav-slug="bagsh-nar" class="footer-nav hover:text-white">Багш нар</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold uppercase text-white tracking-wider mb-3">Системийн мэдээлэл</h4>
+            <p class="text-xs text-slate-400">
+              Зөвхөн Увс аймгийн ЕБС-ийн гадаад хэлний багш нар болон эрх бүхий хэрэглэгчид нэвтэрнэ.
+            </p>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-slate-800 text-xs text-center text-slate-500">
+          © 2026 FLT Hub Uvs province — Гадаад хэлний багш нарын нэгдсэн сан.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="main-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div id="main-modal-box" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl relative text-slate-800 dark:text-slate-100">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="main-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white pr-4">Гарчиг</h3>
+        <button id="main-modal-close" class="w-9 h-9 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full flex items-center justify-center text-slate-500 flex-shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="main-modal-body" class="p-6 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <div id="printable-area-modal" class="fixed inset-0 bg-slate-950/90 z-[60] flex items-center justify-center p-4 hidden">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8 shadow-2xl relative">
+      <div class="no-print flex items-center justify-between border-b pb-4 mb-6">
+        <span class="text-sm font-bold text-brand-700"><i class="fa-solid fa-print mr-1"></i> Хэвлэх бэлэн баримт</span>
+        <div class="flex gap-2">
+          <button id="print-now-btn" class="bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-brand-700">
+            <i class="fa-solid fa-print mr-1"></i> Хэвлэх / PDF татах
+          </button>
+          <button id="close-print-btn" class="bg-slate-200 text-slate-700 text-xs font-bold px-4 py-2 rounded-xl hover:bg-slate-300">
+            Хаах
+          </button>
+        </div>
+      </div>
+      <div id="printable-area"></div>
+    </div>
+  </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="/app.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

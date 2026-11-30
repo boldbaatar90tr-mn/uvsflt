@@ -1,0 +1,65 @@
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: #a1a1aa;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #52525b;
+}
+
+/* Зургийн сангийн хөдөлгөөнт урсгал */
+.gallery-marquee-wrap {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.gallery-marquee-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: galleryScroll 38s linear infinite;
+}
+
+.gallery-marquee-wrap:hover .gallery-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes galleryScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-area,
+  #printable-area * {
+    visibility: visible;
+  }
+  #printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
